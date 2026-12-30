@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An overview of Jackie PF Chua's PhD thesis on U.S.securities exemptions, Regulation Crowdfunding, campaign contracts, platforms and funding outcomes.">
+  <title>PhD Thesis Overview — Jackie PF Chua</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172f32;
+      --muted: #647576;
+      --paper: #f7f7f2;
+      --white: #fff;
+      --line: #dce4df;
+      --green: #2e6a58;
+      --lime: #dce9b8;
+      --coral: #c86a50;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -4rem;
+      left: 1rem;
+      z-index: 5;
+      padding: .8rem 1rem;
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .shell {
+      width: min(1160px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: .79rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 31px;
+      color: #435b5b;
+      font-size: .84rem;
+    }
+
+    .primary-nav a { text-decoration: none; }
+    .primary-nav a:hover { color: var(--green); }
+
+    .nav-contact {
+      padding: 10px 15px;
+      border: 1px solid #aebdb4;
+      border-radius: 3px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.36fr) minmax(290px, .64fr);
+      align-items: center;
+      gap: 76px;
+      padding-block: 84px 79px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 21px;
+      color: var(--green);
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: var(--coral);
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 23px;
+      font-family: var(--serif);
+      font-size: clamp(2.45rem, 4.5vw, 4.1rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+
+    h1 em {
+      color: var(--green);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 615px;
+      margin-bottom: 30px;
+      color: #526565;
+      font-size: 1.03rem;
+      line-height: 1.8;
+    }
+
+    .author-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: .92rem;
+      font-weight: 650;
+    }
+
+    .author-line .separator {
+      color: #a4b0a9;
+      font-weight: 400;
+    }
+
+    .orcid-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #48635e;
+      font-size: .8rem;
+      font-weight: 500;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .orcid-icon {
+      display: grid;
+      width: 19px;
+      height: 19px;
+      place-items: center;
+      border-radius: 50%;
+      background: #a6ce39;
+      color: white;
+      font-size: .63rem;
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+
+    .roadmap {
+      position: relative;
+      padding: 24px 24px 18px;
+      border: 1px solid #d5dfd7;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, .6);
+      box-shadow: 0 14px 36px rgba(27, 55, 47, .045);
+    }
+
+    .roadmap-label {
+      margin-bottom: 17px;
+      color: #71817b;
+      font-size: .66rem;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .roadmap ol {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .roadmap li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 39px 1fr;
+      gap: 13px;
+      padding-bottom: 18px;
+    }
+
+    .roadmap li:not(:last-child)::after {
+      position: absolute;
+      top: 35px;
+      bottom: 0;
+      left: 18px;
+      width: 1px;
+      background: #cbd9ce;
+      content: "";
+    }
+
+    .roadmap-number {
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 1px solid #c8d7cb;
+      border-radius: 50%;
+      background: #f2f6e8;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: .92rem;
+    }
+
+    .roadmap strong {
+      display: block;
+      padding-top: 1px;
+      font-family: var(--serif);
+      font-size: 1.04rem;
+      font-weight: 400;
+    }
+
+    .roadmap span:last-child {
+      display: block;
+      margin-top: 4px;
+      color: #778481;
+      font-size: .75rem;
+      line-height: 1.4;
+    }
+
+    .roadmap-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 0 52px;
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .roadmap-link:hover { text-decoration: underline; }
+
+    .research-section {
+      padding-block: 74px 79px;
+      background: #edf1e9;
+      border-top: 1px solid #e1e7de;
+      border-bottom: 1px solid #e1e7de;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 35px;
+    }
+
+    .section-heading .eyebrow { margin-bottom: 13px; }
+
+    h2 {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+
+    .section-note {
+      max-width: 310px;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.65;
+    }
+
+    .essay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .essay-card {
+      display: flex;
+      min-height: 390px;
+      flex-direction: column;
+      padding: 25px 24px 23px;
+      border: 1px solid #dce3db;
+      border-radius: 4px;
+      background: var(--white);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .essay-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(27, 55, 47, .08);
+    }
+
+    .card-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 27px;
+    }
+
+    .part-label {
+      color: #71807a;
+      font-size: .68rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .part-index {
+      color: #b6c4b8;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+    }
+
+    .essay-card h3,
+    .synthesis-card h3,
+    .synthesis-conclusion h3 {
+      max-width: 310px;
+      margin-bottom: 14px;
+      font-family: var(--serif);
+      font-size: 1.53rem;
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: 1.18;
+    }
+
+    .essay-card p {
+      margin-bottom: 17px;
+      color: #61706e;
+      font-size: .87rem;
+      line-height: 1.72;
+    }
+
+    .finding {
+      margin-top: auto;
+      padding: 14px 15px;
+      border-left: 2px solid var(--coral);
+      background: #f7f8f3;
+    }
+
+    .finding-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--green);
+      font-size: .64rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .finding p {
+      margin: 0;
+      color: #405553;
+      font-size: .8rem;
+      line-height: 1.55;
+    }
+
+    .finding-conclusion {
+      margin-top: 14px;
+      border-left-color: var(--lime);
+      background: #f1f5ef;
+    }
+
+    .finding-conclusion .finding-label {
+      color: #526b61;
+      letter-spacing: .11em;
+    }
+
+    .method-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 17px;
+      color: #7a8984;
+      font-size: .7rem;
+    }
+
+    .method-line::before {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-radius: 50%;
+      background: var(--lime);
+      content: "";
+    }
+
+    .method-content {
+      display: block;
+    }
+
+    .method-line .method-label {
+      color: #526b61;
+      font-size: .64rem;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .synthesis {
+      display: block;
+      padding-block: 77px 81px;
+    }
+
+    .synthesis-heading {
+      margin-bottom: 28px;
+    }
+
+    .synthesis h2 {
+      max-width: 350px;
+      font-size: 1.53rem;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+
+    .synthesis-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .synthesis-card {
+      border: 1px solid #dde5e1;
+      border-top: 3px solid var(--lime);
+      border-radius: 2px;
+      background: #fff;
+      padding: 26px 24px;
+    }
+
+    .synthesis-card .card-topline {
+      margin-bottom: 14px;
+    }
+
+    .synthesis-copy {
+      color: #536564;
+      font-size: .94rem;
+      line-height: 1.85;
+    }
+
+    .synthesis-copy p { margin-bottom: 15px; }
+    .synthesis-copy p:last-child { margin-bottom: 0; }
+    .synthesis-copy ul {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .synthesis-copy li { margin-bottom: 8px; }
+    .synthesis-copy li:last-child { margin-bottom: 0; }
+
+    .synthesis-conclusion {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+
+    .site-footer {
+      padding-block: 22px;
+      border-top: 1px solid var(--line);
+      color: #75827d;
+      font-size: .75rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-inner a {
+      color: #526b61;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 850px) {
+      .hero { gap: 38px; }
+      .essay-card { padding-inline: 19px; }
+      .essay-card h3,
+      .synthesis-card h3,
+      .synthesis-conclusion h3 { font-size: 1.35rem; }
+    }
+
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 36px, 540px); }
+      .site-header { height: 68px; }
+      .primary-nav { gap: 16px; }
+      .primary-nav a:first-child { display: none; }
+      .nav-contact { padding: 8px 11px; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 37px;
+        padding-block: 61px 58px;
+      }
+      h1 { font-size: clamp(2.7rem, 12vw, 4.2rem); }
+      .hero-description { font-size: .96rem; }
+      .roadmap { max-width: 440px; }
+      .research-section { padding-block: 57px 58px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 13px; }
+      .section-note { max-width: 440px; }
+      .essay-grid { grid-template-columns: 1fr; gap: 13px; }
+      .essay-card { min-height: 0; padding: 23px; }
+      .card-topline { margin-bottom: 20px; }
+      .essay-card h3 { max-width: 400px; }
+      .finding { margin-top: 3px; }
+      .synthesis { padding-block: 59px 62px; }
+      .synthesis-grid { grid-template-columns: 1fr; gap: 13px; }
+      .synthesis-card { padding: 23px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="#top" aria-label="Thesis overview home">
+      <span class="brand-mark" aria-hidden="true">J</span>
+      <span>Thesis overview</span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="#research">The three essays</a>
+      <a href="#synthesis">Thesis contribution</a>
+      <a class="nav-contact" href="https://orcid.org/0000-0001-7537-1795" target="_blank" rel="noopener noreferrer">Author profile&nbsp; ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="thesis-title">
+      <div>
+        <p class="eyebrow">PhD thesis · Research overview</p>
+        <h1 id="thesis-title">Capital Raising Under U.S. Securities Exemptions:<br>
+           <em>The Role of Contract Structure, and Platforms in Funding Regulation Crowdfunding Campaigns</em></h1>
+        <p class="hero-description">A three-essay study of U.S. securities exemptions and Regulation Crowdfunding—exploring how regulation, campaign contract design and platforms shape firms access to capital.</p>
+        <div class="author-line">
+          <span>Jackie PF Chua</span>
+          <span class="separator" aria-hidden="true">/</span>
+          <a class="orcid-link" href="https://orcid.org/0000-0001-7537-1795" target="_blank" rel="noopener noreferrer">
+            <span class="orcid-icon" aria-hidden="true">iD</span>
+            ORCID 0000-0001-7537-1795
+          </a>
+        </div>
+      </div>
+
+      <aside class="roadmap" aria-label="Thesis structure">
+        <p class="roadmap-label">The research, in three moves (Questions..)</p>
+        <ol>
+          <li>
+            <span class="roadmap-number" aria-hidden="true">01</span>
+            <span><strong>Understand the rules</strong><span>Examines U.S. Securities Act exemptions framework</span></span>
+          </li>
+          <li>
+            <span class="roadmap-number" aria-hidden="true">02</span>
+            <span><strong>Examine the deal:</strong><span>Does contract design and platform fees matter?</span></span>
+          </li>
+          <li>
+            <span class="roadmap-number" aria-hidden="true">03</span>
+            <span><strong>Follow the funding</strong><span>Do firm, campaign and platform characteristics influence how fast campaigns reach funding goals?</span></span>
+          </li>
+        </ol>
+        <a class="roadmap-link" href="#research">Explore the essays <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <section class="research-section" id="research" aria-labelledby="research-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Three connected studies</p>
+            <h2 id="research-title">Capital Formation in Exempt Markets </h2>
+          </div>
+          <p class="section-note">Three unique essays:<br>
+             .</p>
+        </div>
+
+        <div class="essay-grid">
+          <article class="essay-card">
+            <div class="card-topline">
+              <span class="part-label">Part one · Legal foundations</span>
+              <span class="part-index" aria-hidden="true">01</span>
+            </div>
+            <h3>Capital Raising and U.S. Securities Act Exemptions</h3>
+            <p>The Securities Act Exemptions have been given little attention in academic literature, despite governing a substantial share of U.S. capital-raising activity. This essay addresses that gap by examining their provisions, development and adoption, while situating them within the broader literature on public capital markets. Together, these strands offer perspectives on rulemaking that shape access to capital in U.S. markets.</p>
+            <div class="finding">
+              <span class="finding-label">Key insights</span>
+              <p>Private-market exemptions have gradually expanded and liberalized. Trends point to increasing deregulation of private markets alongside a gradual contraction of public markets.</p>
+            </div>
+            <div class="finding finding-conclusion">
+              <span class="finding-label">Concludes</span>
+              <p>The evolution of private and public markets over time has diverged markedly, reflecting fundamentally opposing regulatory trajectories. Capital misallocation prompted stringent regulatory reforms in public markets over the past century. Meanwhile, securities exemptions do not appear to have remained narrow in application over time, and have instead been used to facilitate the further expansion of opaque private markets.</p>
+            </div>
+            <span class="method-line"><span class="method-label">Data &amp; Method</span> Synthesis of Literature and Legislation (Regulation A/A+, Regulation D, Regulation CF)</span>
+          </article>
+
+          <article class="essay-card">
+            <div class="card-topline">
+              <span class="part-label">Part two · Campaign design</span>
+              <span class="part-index" aria-hidden="true">02</span>
+            </div>
+            <h3>Do offer contracts, platform fees and deal structure matter?</h3>
+            <p>Examines whether Regulation Crowdfunding campaign contract design and platform fees affect the likelihood and amount of funds raised</p>
+            <div class="finding">
+              <span class="finding-label">Key insights</span>
+              <p>Lower-risk instruments (debt, preference stock) raise the likelihood of funding relative to common stock. So do less conventional, higher-risk ones (agreement-based contracts, digital securities), though these effects vary with campaign and platform attributes. Among funded campaigns, platform fees at or above the median are associated with higher amounts raised for agreement-based contracts and preference stock.</p>
+            </div>
+            <div class="finding finding-conclusion">
+              <span class="finding-label">Concludes</span>
+              <p>Contract structure is significantly associated with funding outcomes, with platform and campaign attributes mediating these effects.</p>
+            </div>
+            <span class="method-line">
+              <span class="method-label">Data &amp; Method</span>
+              <span class="method-content">SEC Reg CF campaigns, May 2016 to Dec 2021<br><br>Two-part models: modelling probability of raising funds (1st part) and amount raised among funded campaigns (2nd part)</span>
+            </span>
+          </article>
+
+          <article class="essay-card">
+            <div class="card-topline">
+              <span class="part-label">Part three· Funding dynamics</span>
+              <span class="part-index" aria-hidden="true">03</span>
+            </div>
+            <h3>Modelling 'time-to-funding' in Regulation Crowdfunding campaigns</h3>
+            <p>Examines if campaign, firm and platform characteristics are associated with the time it takes for campaigns to reach funding goals.</p>
+            <div class="finding">
+              <span class="finding-label">Key insights</span>
+              <p>Campaigns that offer debt consistently speed funding relative to common stock, and the advantage of debt and preference stock is strongest on less prominent platforms. Prominent platforms show no initial benefit, but it emerges as campaigns progress. Fixed fee terms are linked to lower funding rates, and platforms holding interests in issuers are linked to higher rates. These effects are concentrated on prominent platforms and in the post-Covid period. Firm attributes have no early effect. From 2020, larger firms, Delaware-incorporated firms and firms with revenue at launch matter, which may suggest implicit credibility thresholds as the market matures.</p>
+            </div>
+            <div class="finding finding-conclusion">
+              <span class="finding-label">Concludes</span>
+              <p>The analyses reveal a dynamic interplay of campaign, firm and platform factors in shaping funding speed, showing that funding dynamics go beyond static models of campaign success. The results also highlight the significant influence of larger, more prominent platforms in these markets.</p>
+            </div>
+            <span class="method-line">
+              <span class="method-label">Data &amp; Method</span>
+              <span class="method-content">SEC Reg CF campaigns, May 2016 to Sept 2024<br><br>Survival Analysis (Cox proportional hazard model with stratified and time-dependent extensions)</span>
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="synthesis shell" id="synthesis" aria-labelledby="synthesis-title">
+      <div class="synthesis-heading">
+        <p class="eyebrow">Three essays</p>
+        <h2 id="synthesis-title">Concluding remarks</h2>
+      </div>
+      <div class="synthesis-conclusion synthesis-copy">
+        <p>The first essay explores U.S. regulatory developments over the past century, that exhibit stringent approach in public markets and a laissez-faire approach in private markets. The analysis shows a regulatory architecture moving toward greater liberalization of exemptions. The introduction of the Reg CF exemption, a landmark provision, blurs the public-private divide. Reg CF exemplifies special-interest regulation and opens public participation in highly illiquid, information-asymmetric markets.</p>
+        <p>The second essay finds that the regulatory flexibility in issuing securities under the Reg CF exemption advances capital formation but gives little weight to investor risk. As regulation sets formal operating boundaries and may signal legitimacy to investors, the risks embedded within them warrant closer attention. Future research could examine whether contract structures serve mainly as strategic fundraising tools, and if investors ultimately realise any returns.</p>
+        <p>The third essay highlights the influence of platforms, particularly larger players, in these markets, raising new research questions. Closer scrutiny of platform activities and incentives is warranted. Future studies could examine how effectively platforms perform their gatekeeping and governance roles while safeguarding investor interests.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner shell">
+      <span>PhD Thesis Overview · Jackie PF Chua</span>
+      <a href="https://orcid.org/0000-0001-7537-1795" target="_blank" rel="noopener noreferrer">View ORCID record ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
