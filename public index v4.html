@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Since 2016, Regulation Crowdfunding (Reg CF) has let U.S. issuers sell securities to the public online without full SEC registration. This research examines the regulatory framework, the securities on offer and how quickly campaigns reach their funding targets.">
+<title>Opening the Private Door: Who gets funded and how fast?</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#172f32;--body:#465a5a;--muted:#5d6e6e;--paper:#f7f7f2;--sage:#edf1e9;--white:#fff;
+  --line:#dce4df;--green:#2e6a58;--lime:#dce9b8;--coral:#c86a50;--grey:#a9b6ae;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,Arial,sans-serif;
+  --head:60px;--ease:cubic-bezier(.22,.8,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,dl,dd,figure{margin:0;padding:0}
+ol{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:3px}
+.shell{width:min(1200px,100% - 64px);margin-inline:auto}
+.skip{position:absolute;top:-5rem;left:1rem;z-index:20;padding:.8rem 1rem;background:#fff}
+.skip:focus{top:.5rem}
+
+/* header */
+.head{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.head .shell{height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:var(--serif);font-size:1.1rem;text-decoration:none;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:26px;font-size:.9rem}
+.nav a{text-decoration:none;white-space:nowrap}
+.nav a:hover{text-decoration:underline}
+.nums{display:flex;gap:6px;margin-left:-14px}
+.nums a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);transition:background .25s,color .25s}
+.nums a.now{background:var(--green);border-color:var(--green);color:#fff}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:0 50%}
+
+/* opening */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center;padding-block:64px 72px}
+h1{font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.06;letter-spacing:-.03em}
+.hero-text{max-width:37em;margin-top:26px;font-size:1.16rem;color:var(--body)}
+.thesis{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);max-width:41rem;font-size:.95rem;color:var(--body)}
+.thesis dt{font-weight:650;color:var(--ink);font-size:1.02rem}
+.thesis dd{margin-top:5px}
+.thesis .links{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:12px}
+.thesis a{color:var(--green)}
+.door{width:100%;max-width:400px;justify-self:end;display:block}
+
+.insights{background:var(--ink);color:#fff;padding-block:64px 72px}
+.insights h2{font-size:2.3rem;margin-bottom:32px}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.answers li+li{border-left:1px solid #3b5355}
+.answers a{display:flex;flex-direction:column;height:100%;padding:4px 30px 8px;text-decoration:none}
+.answers li:first-child a{padding-left:0}
+.answers li:last-child a{padding-right:0}
+.answers .study{color:var(--lime);font-size:.95rem}
+.answers .topic{font-family:var(--serif);font-size:1.42rem;line-height:1.25;margin:10px 0 22px}
+.answers strong{margin-top:auto;font-size:1.02rem}
+.answers .q{color:#c9d5d2;font-size:.97rem}
+.answers svg{width:22px;margin-top:18px;color:var(--lime);transition:transform .25s var(--ease)}
+.answers a:hover svg{transform:translateY(5px)}
+.answers a:hover .topic{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+.bridge{padding-block:84px 76px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+.bridge h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.12}
+.kicker{color:var(--green);font-weight:600;font-size:.98rem;margin-bottom:10px}
+.bridge>p{color:var(--body);font-size:1.12rem}
+
+/* chapters */
+.chapter{border-top:1px solid var(--line)}
+.chapter:nth-of-type(even){background:var(--sage)}
+.pair{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:44px;align-items:start;padding-block:72px}
+.col{position:sticky;top:84px;background:#fff;border:1px solid #dce3db;border-radius:5px;padding:34px 38px 32px}
+.card-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.part-label{color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.part-index{color:#9fb0a3;font-family:var(--serif);font-size:2rem;line-height:1}
+.col h2{font-size:clamp(1.8rem,2.6vw,2.25rem);line-height:1.16;margin-bottom:16px}
+.col p{color:var(--body);font-size:1.05rem;line-height:1.65}
+.finding{margin-top:22px;padding:18px 22px 19px;border-left:3px solid var(--coral);background:#f7f8f3}
+.finding-conclusion{margin-top:16px;border-left-color:#c3d68a;background:#f1f5ef}
+.finding h3{margin-bottom:8px;color:var(--green);font:700 .8rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.finding p{color:#334b4a}
+.method-line{display:flex;gap:12px;margin-top:22px;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.method-line::before{content:"";flex:0 0 8px;height:8px;margin-top:6px;border-radius:50%;background:#c3d68a}
+.method-line b{display:block;color:#526b61;font-size:.8rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.method-line span{display:block;margin-top:4px}
+[data-for]{border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .4s,box-shadow .4s,color .4s}
+[data-for].lit{background:var(--lime);box-shadow:0 0 0 3px var(--lime);color:var(--ink)}
+.charts{display:grid;gap:32px}
+
+/* figures */
+.fig{background:#fff;border:1px solid var(--line);border-radius:5px;padding:22px 22px 16px}
+.fig figcaption{font-weight:650;font-size:1.06rem;line-height:1.35}
+.fig svg{display:block;width:100%;margin-top:10px;overflow:visible}
+.fig .note{font-size:.84rem;color:var(--muted);line-height:1.4;margin-top:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ctl button{font:inherit;font-size:.87rem;line-height:1.2;padding:8px 11px;border:1px solid #b9c7be;border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.ctl button:hover{background:var(--sage)}
+.ctl button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px;font-size:.92rem;color:var(--body)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.year{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;margin-top:12px}
+.year output{font-size:1.9rem;font-weight:650;line-height:1}
+.year span{color:var(--body);font-size:.96rem}
+.year input{grid-column:1/-1;width:100%;height:28px;accent-color:var(--green);cursor:pointer}
+
+text{font:400 18px var(--sans);fill:var(--ink)}
+.b{font-weight:650}.m{fill:var(--muted)}.w{fill:#fff}.mid{text-anchor:middle}.endt{text-anchor:end}
+.ax{stroke:#c3cfc7;stroke-width:1;fill:none}
+.ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.g{stroke:var(--green)}.c{stroke:var(--coral)}.n{stroke:var(--grey)}
+.fg{fill:var(--green)}.fc{fill:var(--coral)}.fn{fill:var(--grey)}.fl{fill:var(--lime)}.fs{fill:var(--sage)}
+.hit{fill:none;stroke:transparent;stroke-width:28;pointer-events:stroke}
+[data-tip]{cursor:default;outline-offset:4px}
+/* entry states: --i is the order */
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.on .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s var(--ease) calc(var(--i,0)*.22s)}
+.in{opacity:0}
+.on .in{opacity:1;transition:opacity .6s calc(var(--i,0)*.22s)}
+.gx,.gy{transform-box:fill-box}
+.gx{transform:scaleX(0);transform-origin:0 50%}.gx.r{transform-origin:100% 50%}
+.gy{transform:scaleY(0);transform-origin:50% 100%}
+.on .gx,.on .gy{transform:none;transition:transform 1s var(--ease) calc(var(--i,0)*.22s)}
+.mv{transition:transform .9s var(--ease),opacity .4s}
+.row{transition:opacity .35s}.row.dim{opacity:.18}
+.trip{opacity:0;offset-rotate:0deg}
+.on .trip{animation:trip 2.8s ease-in-out calc(var(--i)*.35s + .9s) 2 both}
+@keyframes trip{0%{offset-distance:0;opacity:0}8%,90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+
+#tip{position:fixed;z-index:30;max-width:270px;padding:10px 13px;background:var(--ink);color:#fff;border-radius:4px;font-size:.88rem;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .15s}
+#tip.show{opacity:1}
+
+/* conclusion */
+.close{background:var(--ink);color:#fff;padding-block:88px 96px}
+.close .kicker{color:var(--lime)}
+.close h2{font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.1;margin-bottom:48px}
+.close ol{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.close li p{color:#dbe4e1;font-size:1.05rem}
+.close svg{display:block;width:110px;margin-bottom:22px}
+.close .ln{stroke-width:3.5}
+.foot{background:var(--ink);color:#c0cdca;font-size:.9rem}
+.foot .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:22px;border-top:1px solid #3b5355}
+
+@media (max-width:1100px) and (min-width:901px){.pair{gap:28px}.col{padding:28px 28px 26px}}
+@media (max-width:900px){
+  .shell{width:min(660px,100% - 40px)}
+  .nav{gap:18px}.nav .wide{display:none}.nums{margin:0}
+  .hero{grid-template-columns:1fr;padding-block:44px 52px;gap:30px}
+  .door{justify-self:center;max-width:280px}
+  .answers,.bridge,.close ol{grid-template-columns:1fr}
+  .answers li+li{border-left:0;border-top:1px solid #3b5355}
+  .answers a,.answers li:first-child a,.answers li:last-child a{padding:24px 0}
+  .bridge{gap:20px;padding-block:60px 52px}
+  .pair{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:44px}
+  .col{position:static;padding:24px 20px}
+  .finding{padding:16px 16px 17px}
+  .card-topline{gap:14px}.part-label{font-size:.74rem;letter-spacing:.08em}
+  .charts{gap:24px}
+  .fig{padding:18px 16px 14px}
+  .close{padding-block:64px}
+}
+@media (max-width:480px){.head .shell{gap:10px}.brand{font-size:.94rem}.nav{font-size:.8rem;gap:9px}.nums{gap:4px}.nums a{width:27px;height:27px}.nav .orc{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="shell">
+    <a class="brand" href="#top">Jackie PF Chua</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="wide" href="#research">The three essays</a>
+      <span class="nums"><a href="#rules" aria-label="Study 1">1</a><a href="#deal" aria-label="Study 2">2</a><a href="#speed" aria-label="Study 3">3</a></span>
+      <a href="#synthesis">Thesis contribution</a>
+      <a class="orc" href="https://orcid.org/0000-0001-7537-1795" target="_blank" rel="noopener noreferrer">Author profile&nbsp;↗</a>
+    </nav>
+  </div>
+  <div class="bar" id="bar"></div>
+</header>
+
+<main id="main">
+<div class="hero shell" id="top">
+  <div>
+    <h1>Opening the Private Door: Who gets funded and how fast?</h1>
+    <p class="hero-text">Since 2016, Regulation Crowdfunding (Reg CF) has let U.S. issuers sell securities to the public online without full SEC registration. This research examines the regulatory framework, the securities on offer and how quickly campaigns reach their funding targets.</p>
+    <dl class="thesis">
+      <dt>PhD thesis by Jackie PF Chua</dt>
+      <dd>Title: Capital Raising Under U.S. Securities Exemptions: The Role of Contract Structure, and Platforms in Funding Regulation Crowdfunding Campaigns</dd>
+      <dd class="links"><a href="https://orcid.org/0000-0001-7537-1795" target="_blank" rel="noopener noreferrer">ORCID 0000-0001-7537-1795</a><a href="https://doi.org/10.25917/curtin.35044105" target="_blank" rel="noopener noreferrer">Thesis DOI 10.25917/curtin.35044105</a></dd>
+    </dl>
+  </div>
+  <svg class="door" id="door" viewBox="0 0 400 460" aria-hidden="true"></svg>
+</div>
+
+<div class="insights">
+  <div class="shell">
+    <h2>Key insights</h2>
+    <ol class="answers">
+      <li><a href="#rules"><span class="study">Study 1: Legal foundations</span><span class="topic">Capital Raising and U.S. Securities Act Exemptions</span><strong>Understand the rules</strong><span class="q">Examines U.S. Securities Act exemptions framework</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 3v15M4.500 12l6.500 6.500L17.500 12"/></svg></a></li>
+      <li><a href="#deal"><span class="study">Study 2: Campaign design</span><span class="topic">Do offer contracts, platform fees and deal structure matter?</span><strong>Examine the deal:</strong><span class="q">Does contract design and platform fees matter?</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 3v15M4.500 12l6.500 6.500L17.500 12"/></svg></a></li>
+      <li><a href="#speed"><span class="study">Study 3: Funding dynamics</span><span class="topic">Modelling ‘time-to-funding’ in Regulation Crowdfunding campaigns</span><strong>Follow the funding</strong><span class="q">Do firm, campaign and platform characteristics influence how fast campaigns reach funding goals?</span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 3v15M4.500 12l6.500 6.500L17.500 12"/></svg></a></li>
+    </ol>
+  </div>
+</div>
+
+<div class="bridge shell" id="research">
+  <div>
+    <p class="kicker">Three connected studies</p>
+    <h2>Capital Formation in Exempt Markets</h2>
+  </div>
+  <p>A three-essay study of U.S. securities exemptions and Regulation Crowdfunding—exploring how regulation, campaign contract design and platforms shape firms access to capital.</p>
+</div>
+
+<section class="chapter" id="rules" aria-labelledby="t1">
+  <div class="shell pair">
+    <article class="col">
+      <div class="card-topline"><span class="part-label">Part one · Legal foundations</span><span class="part-index" aria-hidden="true">01</span></div>
+      <h2 id="t1">Capital Raising and U.S. Securities Act Exemptions</h2>
+      <p class="intro"><span data-for="routes">The Securities Act Exemptions have been given little attention in academic literature, despite governing a substantial share of U.S. capital-raising activity. This essay addresses that gap by examining their provisions, development and adoption, while situating them within the broader literature on public capital markets. Together, these strands offer perspectives on rulemaking that shape access to capital in U.S. markets.</span></p>
+      <div class="finding"><h3>Key insights</h3><p><span data-for="paths">Private-market exemptions have gradually expanded and liberalized. Trends point to increasing deregulation of private markets alongside a gradual contraction of public markets.</span></p></div>
+      <div class="finding finding-conclusion"><h3>Concludes</h3><p><span data-for="trajectories">The evolution of private and public markets over time has diverged markedly, reflecting fundamentally opposing regulatory trajectories. Capital misallocation prompted stringent regulatory reforms in public markets over the past century. Meanwhile, securities exemptions do not appear to have remained narrow in application over time, and have instead been used to facilitate the further expansion of opaque private markets.</span></p></div>
+      <div class="method-line"><div><b>Data &amp; Method</b><span>Synthesis of Literature and Legislation (Regulation A/A+, Regulation D, Regulation CF)</span></div></div>
+    </article>
+    <div class="charts" data-figs="routes paths trajectories"></div>
+  </div>
+</section>
+
+<section class="chapter" id="deal" aria-labelledby="t2">
+  <div class="shell pair">
+    <article class="col">
+      <div class="card-topline"><span class="part-label">Part two · Campaign design</span><span class="part-index" aria-hidden="true">02</span></div>
+      <h2 id="t2">Do offer contracts, platform fees and deal structure matter?</h2>
+      <p class="intro"><span data-for="twopart">Examines whether Regulation Crowdfunding campaign contract design and platform fees affect the likelihood and amount of funds raised</span></p>
+      <div class="finding"><h3>Key insights</h3><p><span data-for="contracts">Lower-risk instruments (debt, preference stock) raise the likelihood of funding relative to common stock. So do less conventional, higher-risk ones (agreement-based contracts, digital securities), though these effects vary with campaign and platform attributes.</span> <span data-for="fees">Among funded campaigns, platform fees at or above the median are associated with higher amounts raised for agreement-based contracts and preference stock.</span></p></div>
+      <div class="finding finding-conclusion"><h3>Concludes</h3><p><span data-for="mediate">Contract structure is significantly associated with funding outcomes, with platform and campaign attributes mediating these effects.</span></p></div>
+      <div class="method-line"><div><b>Data &amp; Method</b><span>SEC Reg CF campaigns, May 2016 to Dec 2021</span><span>Two-part models: modelling probability of raising funds (1st part) and amount raised among funded campaigns (2nd part)</span></div></div>
+    </article>
+    <div class="charts" data-figs="twopart contracts fees mediate"></div>
+  </div>
+</section>
+
+<section class="chapter" id="speed" aria-labelledby="t3">
+  <div class="shell pair">
+    <article class="col">
+      <div class="card-topline"><span class="part-label">Part three · Funding dynamics</span><span class="part-index" aria-hidden="true">03</span></div>
+      <h2 id="t3">Modelling 'time-to-funding' in Regulation Crowdfunding campaigns</h2>
+      <p class="intro"><span data-for="clock">Examines if campaign, firm and platform characteristics are associated with the time it takes for campaigns to reach funding goals.</span></p>
+      <div class="finding"><h3>Key insights</h3><p><span data-for="race">Campaigns that offer debt consistently speed funding relative to common stock, and the advantage of debt and preference stock is strongest on less prominent platforms.</span> <span data-for="emerge">Prominent platforms show no initial benefit, but it emerges as campaigns progress.</span> <span data-for="terms">Fixed fee terms are linked to lower funding rates, and platforms holding interests in issuers are linked to higher rates. These effects are concentrated on prominent platforms and in the post-Covid period.</span> <span data-for="firms">Firm attributes have no early effect. From 2020, larger firms, Delaware-incorporated firms and firms with revenue at launch matter, which may suggest implicit credibility thresholds as the market matures.</span></p></div>
+      <div class="finding finding-conclusion"><h3>Concludes</h3><p><span data-for="interplay">The analyses reveal a dynamic interplay of campaign, firm and platform factors in shaping funding speed, showing that funding dynamics go beyond static models of campaign success. The results also highlight the significant influence of larger, more prominent platforms in these markets.</span></p></div>
+      <div class="method-line"><div><b>Data &amp; Method</b><span>SEC Reg CF campaigns, May 2016 to Sept 2024</span><span>Survival Analysis (Cox proportional hazard model with stratified and time-dependent extensions)</span></div></div>
+    </article>
+    <div class="charts" data-figs="clock race emerge terms firms interplay"></div>
+  </div>
+</section>
+
+<section class="close" id="synthesis" aria-labelledby="t4">
+  <div class="shell">
+    <p class="kicker">Three essays</p>
+    <h2 id="t4">Concluding remarks</h2>
+    <ol>
+      <li><svg viewBox="0 0 110 60" aria-hidden="true"><path class="ln" pathLength="1" stroke="#dce9b8" d="M4 30C40 30 70 22 106 5"/><path class="ln" pathLength="1" stroke="#7f9693" d="M4 30C40 30 70 38 106 55"/></svg>
+      <p>U.S. regulatory developments impacting access to capital over the past century, exhibit stringent approaches in public markets and a laissez-faire approach in private markets. It shows regulatory architecture toward greater liberalization of securities exemptions. Regulation Crowdfunding exemption, a landmark provision, blurs the public-private divide, exemplifies special-interest regulation and opens public participation in highly illiquid, information-asymmetric markets.</p></li>
+      <li><svg viewBox="0 0 110 60" aria-hidden="true"><path class="ln" stroke="#7f9693" d="M6 4V56"/><path class="ln" stroke="#dce9b8" d="M6 18H92M6 42H92"/><circle cx="98" cy="18" r="7" fill="#dce9b8"/><circle cx="98" cy="42" r="7" fill="#dce9b8"/></svg>
+      <p>The second essay finds that the regulatory flexibility in issuing securities under the Reg CF exemption advances capital formation but gives little weight to investor risk. As regulation sets formal operating boundaries and may signal legitimacy to investors, the risks embedded within them warrant closer attention. Future research could examine whether contract structures serve mainly as strategic fundraising tools, and if investors ultimately realise any returns.</p></li>
+      <li><svg viewBox="0 0 110 60" aria-hidden="true"><path class="ln" stroke="#7f9693" d="M4 52H106"/><path class="ln" stroke="#dce9b8" d="M4 46H44C68 46 84 28 106 6"/></svg>
+      <p>The third essay highlights the influence of platforms, particularly larger players, in these markets, raising new research questions. Closer scrutiny of platform activities and incentives is warranted. Future studies could examine how effectively platforms perform their gatekeeping and governance roles while safeguarding investor interests.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="shell"><span>PhD Thesis Overview · Jackie PF Chua</span><a href="https://orcid.org/0000-0001-7537-1795" target="_blank" rel="noopener noreferrer">View ORCID record ↗</a></div>
+</footer>
+<div id="tip" aria-hidden="true"></div>
+
+<script>
+(() => {
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOTE = 'Illustrative: shows the direction of the finding, not its size.';
+const tip = t => `data-tip="${t}" tabindex="0" role="img" aria-label="${t}"`;
+const tween = (ms, fn) => {
+  if (still) return fn(1);
+  const t0 = performance.now();
+  const f = t => { const p = Math.min(1, Math.max(0, (t - t0) / ms)); fn(1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+};
+
+/* Each figure: title, svg markup (520 wide), optional buttons + view(fig, index), optional enter(fig) */
+const F = {};
+
+F.routes = {
+  title: 'Two routes to raising capital', h: 400, note: 'Simplified diagram of the exemptions covered in this study.',
+  svg: () => {
+    const up = 'M96 200C130 200 130 80 165 80H410', dn = y => `M96 200C130 200 135 ${y} 175 ${y}H345C380 ${y} 380 290 410 290`;
+    return `<path class="ln n draw" pathLength="1" d="${up}"/>
+    ${[230,290,350].map((y,i)=>`<path class="ln g draw" pathLength="1" style="--i:${i+1}" d="${dn(y)}"/>`).join('')}
+    <circle class="fn trip" r="6" style="--i:0;offset-path:path('${up}')"/>
+    ${[230,290,350].map((y,i)=>`<circle class="fg trip" r="6" style="--i:${i+1};offset-path:path('${dn(y)}')"/>`).join('')}
+    <circle cx="54" cy="200" r="44" fill="#172f32"/><text x="54" y="205" class="b w mid">Firms</text>
+    <g class="in" style="--i:2"><rect x="172" y="50" width="176" height="60" rx="5" fill="#fff" stroke="#a9b6ae"/><text x="260" y="76" class="b mid">Registered</text><text x="260" y="96" class="m mid">Full SEC registration</text></g>
+    ${[['Regulation A/A+',230],['Regulation D',290],['Regulation CF',350]].map(([n,y],i)=>`<g class="in" style="--i:${i+3}"><rect x="182" y="${y-21}" width="156" height="42" rx="5" class="fl"/><text x="260" y="${y+5}" class="b mid">${n}</text></g>`).join('')}
+    <text x="260" y="190" class="m mid in" style="--i:3">Securities Act exemptions</text>
+    <g class="in" style="--i:5"><text x="420" y="77" class="b">Public</text><text x="420" y="97" class="b">markets</text><text x="420" y="287" class="b">Private</text><text x="420" y="307" class="b">markets</text></g>`;
+  }
+};
+
+const curve = e => `M40 200C160 200 270 ${200 + (e-200)*.35} 385 ${e}`;
+F.paths = {
+  title: 'Private markets expanding, public markets contracting', h: 390, note: NOTE,
+  svg: () => `<path class="ax" d="M40 30V350H400"/>
+    <text x="40" y="18" class="m" data-y></text>
+    <text x="40" y="376" class="m">Past century</text><text x="400" y="376" class="m endt">Today</text>
+    <path class="ln g draw" pathLength="1" data-a d="${curve(70)}"/><path class="ln c draw" pathLength="1" data-b d="${curve(320)}"/>
+    <path class="hit" data-ah ${tip('Private markets')} d="${curve(70)}"/><path class="hit" data-bh ${tip('Public markets')} d="${curve(320)}"/>
+    <g data-al><g class="in" style="--i:4"><circle cx="385" r="6" class="fg"/><text x="400" y="0" class="b">Private</text><text x="400" y="21" class="m" data-at></text></g></g>
+    <g data-bl><g class="in" style="--i:4"><circle cx="385" r="6" class="fc"/><text x="400" y="0" class="b">Public</text><text x="400" y="21" class="m" data-bt></text></g></g>`,
+  view: (f, v) => {
+    const q = s => f.querySelector(`[data-${s}]`), from = f._a ?? (v ? 320 : 70), to = v ? 320 : 70;
+    f._a = to;
+    q('y').textContent = v ? 'More stringent' : 'Expanding';
+    q('at').textContent = v ? 'deregulated' : 'expanding'; q('bt').textContent = v ? 'stringent' : 'contracting';
+    const T = v ? ['Private markets: increasing deregulation', 'Public markets: stringent regulatory reforms over the past century'] : ['Private markets: exemptions gradually expanded and liberalized', 'Public markets: gradual contraction'];
+    ['ah','bh'].forEach((k,i)=>{ q(k).dataset.tip = T[i]; q(k).setAttribute('aria-label', T[i]); });
+    tween(from === to ? 1 : 1000, p => {
+      const a = from + (to-from)*p, b = 390 - a;
+      [['a',a],['ah',a],['b',b],['bh',b]].forEach(([k,y])=>q(k).setAttribute('d', curve(y)));
+      q('al').setAttribute('transform', `translate(0 ${a})`); q('bl').setAttribute('transform', `translate(0 ${b})`);
+    });
+  }
+};
+
+F.trajectories = { ...F.paths, title: 'Regulation has moved in opposite directions', view: f => F.paths.view(f, 1) };
+
+F.twopart = {
+  title: 'How the campaigns were tested, in two parts', h: 370, note: 'Illustrative: dots stand for campaigns. Counts and sizes are not data.',
+  buttons: ['All campaigns', '1st part: raised funds?', '2nd part: amount raised'],
+  svg: () => Array.from({length:36},()=>`<g class="mv"><circle r="11" class="mv"/></g>`).join('') +
+    `<text x="130" y="350" class="b mid mv" data-l="0">Did not raise funds</text><text x="390" y="350" class="b mid mv" data-l="1">Raised funds</text><text x="260" y="350" class="b mid mv" data-l="2">Funded campaigns only, by amount raised</text><text x="260" y="350" class="b mid mv" data-l="3">Reg CF campaigns</text>`,
+  view: (f, v) => {
+    f.querySelectorAll('svg>g').forEach((g, i) => {
+      const c = g.firstChild, ok = (i*7 % 36) % 2 === 0, k = Math.floor(i/2);
+      let x = 110 + (i%9)*37.5, y = 90 + Math.floor(i/9)*46, s = 1, o = 1;
+      if (v === 1) { x = (ok ? 315 : 55) + (k%6)*30; y = 105 + Math.floor(k/6)*46; }
+      if (v === 2) { if (ok) { x = 75 + (k%6)*74; y = 80 + Math.floor(k/6)*90; s = .6 + k*.13; } else { x = 55 + (k%6)*30; y = 105 + Math.floor(k/6)*46; o = 0; } }
+      g.style.transform = `translate(${x}px,${y}px)`; g.style.opacity = o; g.style.transitionDelay = still ? '0s' : `${i*12}ms`;
+      c.style.transform = `scale(${s})`; c.style.fill = v === 0 ? '#5d6e6e' : ok ? '#2e6a58' : '#a9b6ae'; c.style.transition = 'transform .9s,fill .5s';
+    });
+    f.querySelectorAll('[data-l]').forEach(t => t.style.opacity = +([[3],[0,1],[2]][v].includes(+t.dataset.l)));
+  },
+  enter: f => still ? f._set(2) : (f._set(0), f._t = [setTimeout(()=>f._set(1),1100), setTimeout(()=>f._set(2),3400)])
+};
+
+F.contracts = {
+  title: 'Likelihood of funding, compared with common stock', h: 400, note: 'Illustrative: shows direction, not size. Bands mark effects that vary with campaign and platform attributes.',
+  buttons: ['All', 'Lower-risk', 'Less conventional, higher-risk'],
+  svg: () => `<text x="30" y="18" class="m">Common stock</text><path class="ax" style="stroke:#5d6e6e;stroke-width:2" d="M30 30V365"/>
+    ${[['Debt',0],['Preference stock',0],['Agreement-based contracts',1],['Digital securities',1]].map(([n,r],i)=>{ const y = 82+i*82; return `<g class="row" data-r="${r}"><g ${tip(n + ': higher likelihood of funding than common stock' + (r ? ', though the effect varies with campaign and platform attributes' : ''))}>
+      <rect x="30" y="${y-42}" width="480" height="62" fill="transparent"/><text x="46" y="${y-18}" class="b">${n}</text>
+      ${r ? `<rect x="190" y="${y-9}" width="290" height="18" rx="9" class="fl in" style="--i:${i+4}"/>` : ''}
+      <rect x="31" y="${y-1.5}" width="319" height="3" class="fg gx" style="--i:${i}"/><circle cx="350" cy="${y}" r="9" class="fg in" style="--i:${i+3}"/></g></g>`; }).join('')}
+    <text x="510" y="392" class="m endt">Higher likelihood of funding →</text>`,
+  view: (f, v) => f.querySelectorAll('.row').forEach(r => r.classList.toggle('dim', v > 0 && +r.dataset.r !== v - 1))
+};
+
+F.fees = {
+  title: 'Amount raised among funded campaigns, by platform fee', h: 350, note: NOTE,
+  legend: [['#a9b6ae','Fee below the median'],['#2e6a58','Fee at or above the median']],
+  svg: () => [['Agreement-based','contracts',140],['Preference stock','',380]].map(([a,b,x],i)=>`
+    <g ${tip((a+' '+b).trim() + ', fee below the median: lower amounts raised')}><path class="fn gy" style="--i:${i}" d="M${x-73} 290V174a4 4 0 0 1 4-4h64a4 4 0 0 1 4 4V290z"/></g>
+    <g ${tip((a+' '+b).trim() + ', fee at or above the median: associated with higher amounts raised')}><path class="fg gy" style="--i:${i+2}" d="M${x+1} 290V54a4 4 0 0 1 4-4h64a4 4 0 0 1 4 4V290z"/><text x="${x+37}" y="38" class="b mid in" style="--i:${i+5}">Higher</text></g>
+    <text x="${x}" y="315" class="b mid">${a}</text><text x="${x}" y="337" class="b mid">${b}</text>`).join('') +
+    `<path class="ax" d="M20 290H500"/><text x="0" y="0" transform="translate(12 280) rotate(-90)" class="m">Amount raised →</text>`
+};
+
+const box = (x,y,w,a,b,cls,t,i) => `<g class="in" style="--i:${i}"><g ${tip(t)}><rect x="${x}" y="${y-34}" width="${w}" height="68" rx="5" class="${cls}"/><text x="${x+w/2}" y="${y-4}" class="b mid ${cls==='fl'?'':'w'}">${a}</text><text x="${x+w/2}" y="${y+17}" class="b mid ${cls==='fl'?'':'w'}">${b}</text></g></g>`;
+F.mediate = {
+  title: 'How contract structure connects to funding outcomes', h: 380, note: 'Conceptual diagram of the conclusion.',
+  svg: () => `<path class="ln g draw" pathLength="1" style="stroke-width:5" d="M130 190H388"/>
+    <path class="ln n draw" pathLength="1" style="--i:3" d="M70 156C70 90 110 60 188 60"/><path class="ln n draw" pathLength="1" style="--i:5" d="M332 60C410 60 450 90 450 156"/>
+    <path class="ln n draw" pathLength="1" style="--i:3" d="M70 224C70 290 110 320 188 320"/><path class="ln n draw" pathLength="1" style="--i:5" d="M332 320C410 320 450 290 450 224"/>
+    <text x="260" y="176" class="mid in" style="--i:3">Significant association</text>
+    ${box(5,190,130,'Contract','structure','fg','Contract structure is significantly associated with funding outcomes',0)}
+    ${box(385,190,130,'Funding','outcomes','fg','Funding outcomes: likelihood and amount of funds raised',2)}
+    ${box(188,60,144,'Platform','attributes','fl','Platform attributes mediate these effects',4)}
+    ${box(188,320,144,'Campaign','attributes','fl','Campaign attributes mediate these effects',4)}`
+};
+
+F.clock = {
+  title: 'What ‘time-to-funding’ measures', h: 370, note: 'Illustrative: four made-up campaigns, not data.',
+  svg: () => `<path class="ax" d="M30 20V320H505"/>` + [['Campaign A',150,1],['Campaign B',290,1],['Campaign C',400,1],['Campaign D',450,0]].map(([n,w,ok],i)=>{ const y = 68+i*72; return `<g ${tip(n + (ok ? ': reached its funding goal' : ': funding goal not reached yet'))}><rect x="30" y="${y-38}" width="475" height="56" fill="transparent"/>
+      <text x="42" y="${y-14}" class="b">${n}</text><rect x="31" y="${y-2}" width="${w-1}" height="4" class="${ok?'fg':'fn'} gx" style="--i:${i}"/>
+      <g class="in" style="--i:${i+4}"><circle cx="${30+w}" cy="${y}" r="8" ${ok?'class="fg"':'fill="#fff" stroke="#8c9b93" stroke-width="3"'}/><text x="${ok?30+w:488}" y="${y-14}" class="m ${ok?'mid':'endt'}">${ok?(i?'Goal reached':'Goal'):'Not yet reached'}</text></g></g>`; }).join('') +
+    `<text x="30" y="350" class="m">Launch</text><text x="505" y="350" class="m endt">Time →</text>`
+};
+
+F.race = {
+  title: 'Speed of funding, compared with common stock', h: 340, note: NOTE,
+  buttons: ['Less prominent platforms', 'Prominent platforms'],
+  svg: () => `<path class="ax" style="stroke:#5d6e6e;stroke-width:2" d="M130 20V300"/>` +
+    ['Debt','Preference stock','Common stock'].map((n,i)=>{ const y = 72+i*96; return `<g data-n="${n}" ${tip(n)}><rect x="0" y="${y-44}" width="520" height="66" fill="transparent"/><path class="ax" d="M0 ${y}H505"/>
+      <text x="142" y="${y-18}" class="b">${n}</text>${i<2?`<rect x="130" y="${y-2}" width="330" height="4" class="fg mv" style="transform-origin:130px 0;transform:scaleX(0)" data-seg/>`:''}
+      <circle cx="130" cy="${y}" r="10" class="${i<2?'fg':''} mv" ${i<2?'data-dot':'fill="#5d6e6e"'}/></g>`; }).join('') +
+    `<text x="505" y="332" class="m endt">Faster funding →</text>`,
+  view: (f, v) => {
+    const d = v ? 130 : 330;
+    f.querySelectorAll('[data-seg]').forEach(e => e.style.transform = `scaleX(${d/330})`);
+    f.querySelectorAll('[data-dot]').forEach(e => e.style.transform = `translateX(${d}px)`);
+    f.querySelectorAll('[data-n]').forEach((g,i) => { const t = i === 2 ? 'Common stock: the comparison point' : `${g.dataset.n}: ${v ? 'the advantage is smaller on prominent platforms' : 'the advantage is strongest on less prominent platforms'}`; g.dataset.tip = t; g.setAttribute('aria-label', t); });
+  }
+};
+
+F.emerge = {
+  title: 'Prominent platforms over the life of a campaign', h: 370, note: NOTE,
+  svg: () => `<rect x="30" y="30" width="180" height="290" class="fs"/><path class="ax" d="M30 30V320H500"/>
+    <text x="30" y="18" class="m">Funding rate</text>
+    <path class="ln n draw" pathLength="1" d="M30 262H480"/><path class="ln g draw" pathLength="1" style="--i:2;stroke-width:4" d="M30 257H190C290 257 370 170 480 70"/>
+    <circle cx="480" cy="70" r="7" class="fg in" style="--i:7"/>
+    <text x="120" y="235" class="b mid in" style="--i:3">No initial benefit</text>
+    <text x="462" y="64" class="b endt in" style="--i:7">Prominent platforms</text><text x="480" y="290" class="m endt in" style="--i:2">Less prominent platforms</text>
+    <path class="ax" data-x style="stroke:#172f32;opacity:0" d="M0 30V320"/>
+    <text x="30" y="350" class="m">Launch</text><text x="500" y="350" class="m endt">Campaign progress →</text>
+    <rect x="30" y="30" width="180" height="290" fill="transparent" data-z ${tip('Early on: prominent platforms show no initial benefit')}/><rect x="210" y="30" width="290" height="290" fill="transparent" data-z ${tip('Later: the benefit of prominent platforms emerges as campaigns progress')}/>`,
+  init: f => {
+    const s = f.querySelector('svg'), x = f.querySelector('[data-x]');
+    s.addEventListener('pointermove', e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(s.getScreenCTM().inverse()); const in_ = p.x >= 30 && p.x <= 500 && p.y >= 30 && p.y <= 320; x.style.opacity = in_ ? .5 : 0; x.setAttribute('transform', `translate(${p.x} 0)`); });
+    s.addEventListener('pointerleave', () => x.style.opacity = 0);
+  }
+};
+
+F.terms = {
+  title: 'Where platform terms are linked to funding rates', h: 390, note: NOTE,
+  buttons: ['By platform', 'By period'],
+  svg: () => `<path class="ax" style="stroke:#5d6e6e;stroke-width:2" d="M260 44V345"/>` + [0,1].map(k => { const y = 62+k*156, w = k ? 26 : 215; return `
+    <rect x="130" y="${y-22}" width="260" height="30" fill="#fff"/><text x="260" y="${y}" class="b mid" data-h="${k}"></text>
+    <g data-s="${k}0" ${tip('')}><rect x="20" y="${y+20}" width="480" height="40" fill="transparent"/><rect x="${259-w}" y="${y+28}" width="${w}" height="24" rx="3" class="fc gx r" style="--i:${k*2}"/><text x="272" y="${y+45}">Fixed fee terms</text></g>
+    <g data-s="${k}1" ${tip('')}><rect x="20" y="${y+62}" width="480" height="40" fill="transparent"/><rect x="261" y="${y+70}" width="${w}" height="24" rx="3" class="fg gx" style="--i:${k*2+1}"/><text x="248" y="${y+87}" class="endt">Interests in issuers</text></g>`; }).join('') +
+    `<text x="20" y="378" class="m">← Lower funding rate</text><text x="500" y="378" class="m endt">Higher funding rate →</text>`,
+  view: (f, v) => {
+    const H = v ? ['Post-Covid period','Before Covid'] : ['Prominent platforms','Less prominent platforms'];
+    f.querySelectorAll('[data-h]').forEach((t,i) => t.textContent = H[i]);
+    f.querySelectorAll('[data-s]').forEach(g => { const [k,s] = g.dataset.s, t = `${H[k]}: ${+s ? 'platforms holding interests in issuers are linked to higher funding rates' : 'fixed fee terms are linked to lower funding rates'}${+k ? ', but the effect is not concentrated here' : '. The effect is concentrated here'}`; g.dataset.tip = t; g.setAttribute('aria-label', t); });
+    if (!still && f._v !== undefined && f._v !== v) f.querySelectorAll('.gx').forEach(e => e.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.22,.8,.3,1)'}));
+    f._v = v;
+  }
+};
+
+F.firms = {
+  title: 'When firm attributes start to matter', h: 290, note: 'Illustrative: shows when each attribute matters, not how much. Drag to change the year.',
+  html: `<div class="year"><output>2024</output><span></span><input type="range" min="2016" max="2024" step="1" value="2024" aria-label="Year"></div>`,
+  svg: () => ['Larger firms','Delaware-incorporated firms','Firms with revenue at launch'].map((n,i)=>{ const y = 60+i*80; return `<text x="10" y="${y-20}" class="b">${n}</text><rect x="10" y="${y-1}" width="500" height="2" fill="#c3cfc7"/><rect x="260" y="${y-5}" width="250" height="10" rx="4" class="fg" style="transform-origin:260px 0;transition:transform .5s cubic-bezier(.22,.8,.3,1)" data-on/><circle cy="${y}" cx="10" r="9" stroke="#fff" stroke-width="2" data-p style="transition:transform .5s cubic-bezier(.22,.8,.3,1),fill .3s"/>`; }).join('') +
+    [2016,2018,2020,2022,2024].map((t,i)=>`<text x="${10+i*125}" y="272" class="${t===2020?'b':'m'} ${i===0?'':i===4?'endt':'mid'}">${t}</text>`).join(''),
+  init: f => {
+    const r = f.querySelector('input');
+    f._year = y => { const on = y >= 2020, x = (y-2016)*62.5;
+      r.value = y; f.querySelector('output').textContent = y;
+      f.querySelector('.year span').textContent = on ? 'These firm attributes matter for funding speed' : 'No early effect';
+      f.querySelectorAll('[data-on]').forEach(e => e.style.transform = `scaleX(${Math.max(0,(x-250)/250)})`);
+      f.querySelectorAll('[data-p]').forEach(e => { e.style.transform = `translateX(${x}px)`; e.style.fill = on ? '#2e6a58' : '#8c9b93'; }); };
+    r.addEventListener('input', () => { stop(f); f._year(+r.value); });
+    f._year(2024);
+  },
+  enter: f => { if (still) return; f._year(2016); f._t = Array.from({length:8},(_,i)=>setTimeout(()=>f._year(2017+i), 700+i*480)); }
+};
+
+const node = (x,y,r,l,cls,t,i) => `<g class="in" style="--i:${i}"><g ${tip(t)}><circle cx="${x}" cy="${y}" r="${r}" class="${cls}"/>${l.map((s,k)=>`<text x="${x}" y="${y+5+(k-(l.length-1)/2)*21}" class="b mid ${cls==='fl'?'':'w'}">${s}</text>`).join('')}</g></g>`;
+F.interplay = {
+  title: 'What shapes funding speed', h: 400, note: 'Conceptual diagram. The larger platform circle reflects the influence of larger, more prominent platforms.',
+  svg: () => `<path class="ln n draw" pathLength="1" style="--i:2" d="M80 85V315M80 85C200 10 330 30 425 200M80 315C200 390 330 370 425 200"/>
+    <path class="ln g draw" pathLength="1" style="--i:4" d="M80 85L225 200"/><path class="ln g draw" pathLength="1" style="--i:4" d="M80 315L225 200"/><path class="ln g draw" pathLength="1" style="--i:4;stroke-width:7" d="M425 200H225"/>
+    ${node(80,85,52,['Campaign'],'fl','Campaign factors interact with firm and platform factors in shaping funding speed',0)}
+    ${node(80,315,52,['Firm'],'fl','Firm factors interact with campaign and platform factors in shaping funding speed',1)}
+    ${node(425,200,86,['Platform'],'fl','Platform: larger, more prominent platforms have significant influence',2)}
+    ${node(225,200,58,['Funding','speed'],'fg','Funding speed: shaped by a dynamic interplay of campaign, firm and platform factors',3)}`
+};
+
+/* build */
+const stop = f => { (f._t || []).forEach(clearTimeout); f._t = []; };
+const figs = {};
+for (const [k, d] of Object.entries(F)) {
+  const f = document.createElement('figure'); f.className = 'fig'; f.dataset.key = k;
+  f.innerHTML = `<figcaption>${d.title}</figcaption>` +
+    (d.buttons ? `<div class="ctl" role="group" aria-label="Chart view">${d.buttons.map(b=>`<button type="button" aria-pressed="false">${b}</button>`).join('')}</div>` : '') +
+    (d.legend ? `<div class="legend">${d.legend.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>` : '') + (d.html || '') +
+    `<svg viewBox="0 0 520 ${d.h}" role="group" aria-label="${d.title}">${d.svg()}</svg><p class="note">${d.note}</p>`;
+  const bs = [...f.querySelectorAll('.ctl button')];
+  f._set = v => { bs.forEach((b,i)=>b.setAttribute('aria-pressed', i === v)); d.view && d.view(f, v); };
+  bs.forEach((b,i)=>b.addEventListener('click', () => { stop(f); f._set(i); }));
+  d.init && d.init(f);
+  if (d.view && k !== 'race') f._set(0);
+  figs[k] = f;
+}
+document.querySelectorAll('.charts').forEach(c => c.dataset.figs.split(' ').forEach(k => c.append(figs[k])));
+
+/* charts draw when they come into view, and reset once fully off screen */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const f = e.target, d = F[f.dataset.key];
+  if (e.intersectionRatio >= .35 && !f.classList.contains('on')) { f.classList.add('on'); d.enter ? d.enter(f) : d.view && f._set(0); }
+  else if (!e.isIntersecting && f.classList.contains('on')) { f.classList.remove('on'); stop(f); }
+}), {threshold:[0,.35]});
+Object.values(figs).forEach(f => io.observe(f));
+
+/* the column stays pinned; if it is taller than the window it slides with the charts, and the matching text lights up */
+const wide = matchMedia('(min-width:901px)');
+const pairs = [...document.querySelectorAll('.pair')].map(p => ({p, col:p.querySelector('.col'), figs:[...p.querySelectorAll('.fig')]}));
+const sync = () => pairs.forEach(({p, col, figs}) => {
+  const mid = (innerHeight + 60) / 2, a = figs[0].getBoundingClientRect(), z = figs[figs.length-1].getBoundingClientRect();
+  const c0 = a.top + a.height/2, c1 = z.top + z.height/2, t = Math.max(0, Math.min(1, (mid - c0) / Math.max(1, c1 - c0)));
+  col.style.top = wide.matches ? 84 + Math.min(0, innerHeight - 24 - col.offsetHeight - 84) * t + 'px' : '';
+  const live = wide.matches && a.top < innerHeight*.75 && z.bottom > innerHeight*.25;
+  const near = live && figs.reduce((m, f) => { const r = f.getBoundingClientRect(), d = Math.abs(r.top + r.height/2 - mid); return d < m[1] ? [f, d] : m; }, [null, 1e9])[0];
+  col.querySelectorAll('[data-for]').forEach(s => s.classList.toggle('lit', !!near && s.dataset.for === near.dataset.key));
+});
+addEventListener('scroll', sync, {passive:true}); addEventListener('resize', sync); wide.addEventListener('change', sync); sync();
+
+/* tooltip */
+const T = document.getElementById('tip');
+const place = (x, y) => { const w = T.offsetWidth, h = T.offsetHeight; T.style.left = Math.max(8, Math.min(innerWidth-w-8, x+14)) + 'px'; T.style.top = (y+h+24 > innerHeight ? y-h-14 : y+18) + 'px'; };
+document.addEventListener('pointermove', e => { const m = e.target.closest?.('[data-tip]'); if (m) { T.textContent = m.dataset.tip; T.classList.add('show'); place(e.clientX, e.clientY); } else T.classList.remove('show'); });
+document.addEventListener('focusin', e => { if (e.target.matches('[data-tip]:focus-visible')) { const r = e.target.getBoundingClientRect(); T.textContent = e.target.dataset.tip; T.classList.add('show'); place(r.left + r.width/2, r.bottom - 10); } });
+document.addEventListener('focusout', () => T.classList.remove('show'));
+addEventListener('scroll', () => T.classList.remove('show'), {passive:true});
+document.addEventListener('keydown', e => e.key === 'Escape' && T.classList.remove('show'));
+
+/* progress + current study */
+const bar = document.getElementById('bar'), links = [...document.querySelectorAll('.nums a')], secs = links.map(a => document.querySelector(a.hash));
+const prog = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)})`;
+  secs.forEach((s,i) => { const r = s.getBoundingClientRect(), n = r.top <= innerHeight/2 && r.bottom > innerHeight/2; links[i].classList.toggle('now', n); n ? links[i].setAttribute('aria-current','true') : links[i].removeAttribute('aria-current'); }); };
+addEventListener('scroll', prog, {passive:true}); addEventListener('resize', prog); prog();
+
+/* door: opens once */
+const D = document.getElementById('door');
+const dots = [[205,372,5],[222,352,4.500],[190,350,4],[212,330,3.500],[232,392,6],[186,396,6],[262,414,7.500],[214,418,7.500],[168,424,7.500],[300,440,9],[246,446,9],[190,450,9]];
+D.innerHTML = `<polygon data-w fill="#dce9b8"/><rect x="118" y="38" width="184" height="312" fill="#172f32"/><rect x="128" y="48" width="164" height="302" fill="#dce9b8"/><polygon points="128,350 292,350 262,310 158,310" fill="#c9d99c"/><rect x="158" y="70" width="104" height="240" fill="#eef4d9"/>
+${dots.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#c86a50"/>`).join('')}<polygon data-d fill="#2e6a58"/><polygon data-e fill="#245647"/><circle data-k r="6" fill="#dce9b8"/>`;
+const cs = [...D.querySelectorAll('circle:not([data-k])')];
+tween(2200, p => {
+  const x = 292 - 240*p, k = 42*p, q = s => D.querySelector(`[data-${s}]`);
+  q('d').setAttribute('points', `128,48 ${x},${48-k*.7} ${x},${350+k} 128,350`);
+  q('e').setAttribute('points', `${x},${48-k*.7} ${x-7*p},${48-k*.7} ${x-7*p},${350+k} ${x},${350+k}`);
+  q('k').setAttribute('cx', x + (x<128?13:-18)); q('k').setAttribute('cy', 210);
+  q('w').setAttribute('points', `128,350 ${128+164*p},350 ${128+232*p},460 ${128-20*p},460`);
+  cs.forEach((c,i) => { c.style.opacity = Math.max(0, Math.min(1, p*3 - 1 - i*.08)); c.setAttribute('transform', `translate(${(1-p)*20} ${(1-p)*70})`); });
+});
+})();
+</script>
+</body>
+</html>
